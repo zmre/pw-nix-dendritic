@@ -60,6 +60,34 @@
             "min-p" = 0.05;
             "repeat-penalty" = 1.05;
           };
+          # Gemma 4 31B dense, QAT checkpoint (google/...-qat-q4_0-unquantized)
+          # as Unsloth's UD-Q4_K_XL: 96.67% top-1 vs BF16 where Google's own
+          # Q4_0 GGUF gets 87.91%, and it is the only quant Unsloth ships for
+          # QAT (higher precisions scored worse). 17.3 GB.
+          # Downloaded by hand (not managed by Nix):
+          #   hf download unsloth/gemma-4-31B-it-qat-GGUF \
+          #     gemma-4-31B-it-qat-UD-Q4_K_XL.gguf mtp-gemma-4-31B-it.gguf \
+          #     mmproj-BF16.gguf --local-dir /var/lib/models/gemma-4-31b-qat
+          # MTP drafter is the "smart Q4_0" (0.28 GB, gemma4-assistant arch);
+          # it shares the target's KV cache. Unsloth suggests n-max 4.
+          "gemma4-31b-qat-ud-q4" = {
+            model = "/var/lib/models/gemma-4-31b-qat/gemma-4-31B-it-qat-UD-Q4_K_XL.gguf";
+            mmproj = "/var/lib/models/gemma-4-31b-qat/mmproj-BF16.gguf";
+            "spec-draft-model" = "/var/lib/models/gemma-4-31b-qat/mtp-gemma-4-31B-it.gguf";
+            "spec-type" = "draft-mtp";
+            "spec-draft-n-max" = 4;
+            "gpu-layers" = 999; # 999 = as many as possible
+            "ctx-size" = 262144; # model max
+            "load-mode" = "none"; # was no-mmap (removed upstream); mmap'd pages kill ROCm perf on Strix Halo (2X+)
+            "flash-attn" = "on"; # explicit; auto already enables it but be sure
+            "batch-size" = 512;
+            "ubatch-size" = 512;
+            "n-predict" = 32768; # this is output-length
+            # Google/Unsloth recommended sampling
+            "temp" = 1.0;
+            "top-p" = 0.95;
+            "top-k" = 64;
+          };
           "qwen36-27b-q4" = {
             model = "/var/lib/models/Qwen3.6-27B-Q4_K_M.gguf";
             "gpu-layers" = 999; # 999 = as many as possible
