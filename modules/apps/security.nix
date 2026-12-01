@@ -324,7 +324,7 @@
         skjold
         tell-me-your-secrets
         trufflehog
-        whispers
+        #whispers # 2026-12-01: python3Packages.semgrep marked broken w/ mcp>=2 (unstable + 26.11)
         xeol
 
         # Misc

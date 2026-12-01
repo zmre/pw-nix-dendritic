@@ -3,7 +3,7 @@
   lib,
   ...
 }: let
-  currentStable = "26.05";
+  currentStable = "26.11";
 
   # nixpkgs configuration (for package settings like allowUnfree)
   nixpkgsConfig = {
@@ -57,8 +57,8 @@ in {
     # nixpkgs -- unstable is default, stable will be found under pkgs.stable
     flake-file.inputs.nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     flake-file.inputs.nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-${currentStable}";
-    ## not sure if it matters, but will use -darwin stable version on mac builds
-    flake-file.inputs.nixpkgs-stable-darwin.url = "github:nixos/nixpkgs/nixpkgs-${currentStable}-darwin";
+    ## darwin-tested stable channel; upstream dropped the "-darwin" suffix as of 26.11
+    flake-file.inputs.nixpkgs-stable-darwin.url = "github:nixos/nixpkgs/nixpkgs-${currentStable}";
 
     # core needs for the simplified modular "dendritic" setup
     flake-file.inputs.flake-parts.url = "github:hercules-ci/flake-parts";
@@ -91,6 +91,13 @@ in {
     };
 
     flake.darwinModules.system = {
+      nixpkgs.overlays = [stableOverlay];
+      nixpkgs.config = nixpkgsConfig;
+    };
+
+    # For standalone home-manager hosts (no NixOS/darwin system to inherit pkgs from).
+    # Do NOT import under home-manager.useGlobalPkgs; the system module covers that case.
+    flake.modules.homeManager.standalone-nixpkgs = {
       nixpkgs.overlays = [stableOverlay];
       nixpkgs.config = nixpkgsConfig;
     };
