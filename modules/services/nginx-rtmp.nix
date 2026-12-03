@@ -9,7 +9,7 @@
 
       ${pkgs.lib.getExe pkgs.ffmpeg-full} -i "$dirname/$basename.mp4" -ar 16000 -ac 1 -c:a pcm_s16le "$dirname/$basename.wav"
 
-      ${pkgs.stable.whisper-cpp}/bin/whisper-cli "$dirname/$basename.wav" -m "$modeldir/ggml-large-v3-turbo.bin" -l en --output-vtt >& /dev/null
+      ${pkgs.whisper-cpp}/bin/whisper-cli "$dirname/$basename.wav" -m "$modeldir/ggml-large-v3-turbo.bin" -l en --output-vtt >& /dev/null
       # NOTE: the antiquotation below is escaped on purpose. Nix interpolates a bare
       # dollar-brace even on a shell-commented line, which pulled the (currently broken)
       # GPU build into the closure. Remove the leading two single quotes to actually use it.
