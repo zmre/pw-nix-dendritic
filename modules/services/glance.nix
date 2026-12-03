@@ -255,7 +255,8 @@
                           }
                           {
                             title = "Synology Admin";
-                            url = "http://synology1.${config.networking.domain}:5000/";
+                            url = "https://synology1.${config.networking.domain}:5001/";
+                            #url = "http://synology1.${config.networking.domain}:5000/"; # insecure option may be needed if a cert expires
                           }
                           {
                             title = "HDHomeRun";
