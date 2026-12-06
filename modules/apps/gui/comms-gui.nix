@@ -7,6 +7,7 @@
     homebrew.casks =
       [
         "discord"
+        "element"
         "proton-mail"
         "signal" # TODO: move to home-manager (signal-desktop) when not broken
         #"webex"

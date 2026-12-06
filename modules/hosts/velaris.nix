@@ -50,6 +50,9 @@
     "vim"
     "vim-gui"
     "virtualization"
+
+    # Host-specific
+    "velaris-rustic-backup"
   ];
 
   darwinMods = filterModules inputs.self.darwinModules wantedModules;

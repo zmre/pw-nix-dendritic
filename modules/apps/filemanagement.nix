@@ -43,7 +43,6 @@
       fswatch
       tree
       rsync
-      rustic
       rclone
 
       # compression
