@@ -902,11 +902,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1787240129,
-        "narHash": "sha256-rY5CTtO2C57QIRvAjpSKMe5w4dShgkS+1XwMnnzv928=",
+        "lastModified": 1796589218,
+        "narHash": "sha256-f0CkuCBI48PLTaiM462PPJW6rpYnbyJKOlkIWfxF1ng=",
         "owner": "zmre",
         "repo": "gh-worktree",
-        "rev": "b4885fc8a01133c42a29837cb8033dc5a6d5fb66",
+        "rev": "6fecc5c6606f2dee20ec869ef386acc8cf192fd1",
         "type": "github"
       },
       "original": {
@@ -1270,11 +1270,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1796272034,
-        "narHash": "sha256-Tl8ZV77/uhjKkEh487Q/bRgIZStKMrn2gxG3ycxCVkU=",
+        "lastModified": 1796585147,
+        "narHash": "sha256-33J4GWEa6rXkRUyGdNBdR2ZERnoUhQy65r84/OkrldY=",
         "owner": "zmre",
         "repo": "ledgeline",
-        "rev": "0d162d859e67920ee56eddb57e45ad770195d4dc",
+        "rev": "649b0753d45342a88c385dcc7ab0acd3a7c98b3b",
         "type": "github"
       },
       "original": {
