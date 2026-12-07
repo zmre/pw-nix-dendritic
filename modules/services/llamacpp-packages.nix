@@ -18,25 +18,26 @@
   #
   # Source pin: nixpkgs is still on v1.0.0 (build 12359, 2026-11-25) and
   # upstream has not tagged a newer versioned release. Inkling 2
-  # (inkling2_loop arch) needs build >= 12611 (PRs #32694 + #32704), so build
+  # (inkling2_loop arch) needs build >= 12611 (PRs #32694 + #32704) and
+  # Qwen4-35B-A3B needs #33626 (merged 2026-12-03, in b13036), so build
   # from a pinned upstream build tag instead. To bump: change the tag here and
   # llamaBuild below, `nix run .#write-flake`, then recompute npmDepsHash
   # (set to lib.fakeHash, build, paste the "got:" value) if
   # tools/ui/package-lock.json changed. Drop the pin once nixpkgs catches up.
   flake-file.inputs.llama-cpp-src = {
-    url = "github:ggml-org/llama.cpp/b12756";
+    url = "github:ggml-org/llama.cpp/b13036";
     flake = false;
   };
 
   flake.nixosModules.llamacpp-packages = {lib, ...}: let
     llamaSrc = inputs.llama-cpp-src;
-    llamaBuild = "12756";
+    llamaBuild = "13036";
     llamaCommit = builtins.substring 0 7 llamaSrc.rev;
     # overrideAttrs re-runs the finalAttrs fixpoint, so the derivation's own
     # fetchNpmDeps picks up the new src and hash.
     pinSrc = pkg:
       pkg.overrideAttrs (_: old: {
-        version = "1.1.0-b${llamaBuild}"; # upstream CMake reports 1.1.0 at this tag
+        version = "1.1.1-b${llamaBuild}"; # upstream CMake reports 1.1.1 at this tag
         src = llamaSrc;
         # Upstream moved the web UI from tools/ui to ui/apps/chat after
         # v1.0.0. Building it there leaves ui/apps/chat/dist, which
@@ -48,7 +49,7 @@
           popd
         '';
         # Unavoidable hashed fetch: npm deps are not a flake input.
-        npmDepsHash = "sha256-7xZK5hFUsVuhStLH+LHDaJWPwanbfkTY6pPrvuYLyLs=";
+        npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
         # Informational only (--version, /props).
         cmakeFlags =
           (lib.filter (f:
@@ -77,7 +78,7 @@
           })).overrideAttrs (old: {
             # Qwen3.8-Flash-Next (qwen4exp) MTP speculative decoding aborts at
             # load on 0.6.0-0.8.0 (ggml-org/llama.cpp#30860, open as of
-            # 2026-11-04). Remove once nixpkgs ships a release with the fix.
+            # 2026-12-06 / b13036; patch still applies). Remove once upstream has the fix.
             patches = (old.patches or []) ++ [./patches/llamacpp-qwen4exp-mtp-kpool.patch];
           });
 

@@ -211,6 +211,44 @@
             "min-p" = 0.00;
             "presence-penalty" = 0.0;
           };
+          # Qwen4-35B-A3B (same qwen4exp arch family as Flash-Next: 256-expert
+          # MoE, Gated DeltaNet + sparse attention, 20B-param n-gram engram
+          # table, 1M native ctx). Needs llama.cpp build with
+          # ggml-org/llama.cpp#33626 (merged 2026-12-03), see the source pin in
+          # llamacpp-packages.nix. Unsloth Dynamic v3.1 UD-Q4_K_XL: 93.2% top-1
+          # vs BF16, 36 GB on disk = 24.7 GB weights (shard 1) + 11.5 GB
+          # IQ4_NL engram (shard 2).
+          # Downloaded by hand (not managed by Nix); re-run to pick up updates,
+          # hf only re-fetches files whose hash changed:
+          #   hf download unsloth/Qwen4-35B-A3B-GGUF --include "UD-Q4_K_XL/*" \
+          #     --include "mmproj-BF16.gguf" --local-dir /var/lib/models/qwen4-35b-a3b
+          # MTP head is embedded in every quant (no separate draft file);
+          # Unsloth recommends n-max 2 (acceptance 0.68, ~1.3x decode).
+          # As with Flash-Next, do NOT quantize the KV cache for this arch.
+          "qwen4-35b-a3b-ud-q4" = {
+            model = "/var/lib/models/qwen4-35b-a3b/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
+            mmproj = "/var/lib/models/qwen4-35b-a3b/mmproj-BF16.gguf";
+            "spec-type" = "draft-mtp";
+            "spec-draft-n-max" = 2;
+            "gpu-layers" = 999; # 999 = as many as possible
+            "ctx-size" = 262144; # model supports 1M; hybrid attention keeps the KV cache small
+            # Keep the 11.5 GB engram shard on SSD, read on demand (Unsloth guidance)
+            "load-mode" = "mmap";
+            "lazy-mode" = "on";
+            "override-tensor" = "per_layer_token_embd=CPU";
+            "flash-attn" = "on";
+            "batch-size" = 2048;
+            "ubatch-size" = 1024;
+            "n-predict" = 32768; # this is output-length
+            # Qwen thinking-mode sampling; non-thinking is temp 0.7 / top-p 0.8
+            # / presence 1.5. reasoning_effort defaults to high (xhigh, high,
+            # low, off); pass per request to change.
+            "temp" = 1.0;
+            "top-p" = 0.95;
+            "top-k" = 20;
+            "min-p" = 0.00;
+            "presence-penalty" = 0.0;
+          };
           # Inkling 2 Mini (Thinking Machines, 26B looped MoE, inkling2_loop
           # arch). Needs llama.cpp build >= 12611, see the source pin in
           # llamacpp-packages.nix. The repo-root Unsloth files are the mainline

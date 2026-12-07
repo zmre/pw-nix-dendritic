@@ -138,7 +138,7 @@
       flake = false;
     };
     llama-cpp-src = {
-      url = "github:ggml-org/llama.cpp/b12756";
+      url = "github:ggml-org/llama.cpp/b13036";
       flake = false;
     };
     mbr-markdown-browser.url = "github:zmre/mbr-markdown-browser";
