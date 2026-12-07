@@ -6,11 +6,14 @@
     flake = false;
   };
 
+  # hledger itself comes from the ledgeline flake input (declared in
+  # gui/finance.nix): its `hledger2` tracks upstream far ahead of nixpkgs.
   flake.modules.homeManager.finance = {
     pkgs,
     lib,
     ...
   }: let
+    inherit (pkgs.stdenvNoCC.hostPlatform) system;
     ldash = pkgs.rustPlatform.buildRustPackage {
       pname = "ldash";
       version = "1.3.1";
@@ -27,7 +30,7 @@
       "LEDGER_FILE" = "$HOME/Sync/Private/Finances/Ledger/main.journal"; # used by ldash
     };
     home.packages = with pkgs; [
-      hledger # core CLI: plain-text double-entry accounting
+      inputs.ledgeline.packages.${system}.hledger2 # core CLI (from ledgeline, newer than nixpkgs)
       hledger-ui # terminal UI
       hledger-web # web UI
       hledger-iadd # interactive `add` replacement (TUI)
