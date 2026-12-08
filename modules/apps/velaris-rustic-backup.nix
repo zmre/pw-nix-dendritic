@@ -132,14 +132,14 @@ _: {
       sources = ["/Users/pwalsh/Notes"]
       label = "notes"
 
-      # [[backup.snapshots]]
-      # sources = ["/Users/pwalsh/Desktop"]
-      # label = "desktop"
-      #
-      # [[backup.snapshots]]
-      # sources = ["/Users/pwalsh/Downloads"]
-      # label = "downloads"
-      #
+      [[backup.snapshots]]
+      sources = ["/Users/pwalsh/Desktop"]
+      label = "desktop"
+          
+      [[backup.snapshots]]
+      sources = ["/Users/pwalsh/Downloads"]
+      label = "downloads"
+          
       # [[backup.snapshots]]
       # sources = ["/Users/pwalsh/Music"]
       # label = "music"
