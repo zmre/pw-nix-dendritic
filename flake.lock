@@ -2127,11 +2127,11 @@
         "sketchybar": "sketchybar"
       },
       "locked": {
-        "lastModified": 1796796064,
-        "narHash": "sha256-uGJl2qFxASFUtj+or/OG3fJWDPQ3tYuRrqykwMyGrGs=",
+        "lastModified": 1796844346,
+        "narHash": "sha256-4OvpF587i/qlyUvJD7jXSvG+4hTtfCaDFUtsSGkrwxg=",
         "owner": "zmre",
         "repo": "aerospace-sketchybar-nix-lua-config",
-        "rev": "b3c362cddc65db8e37a64cf240492a996f4b8fdf",
+        "rev": "94a22747ff23daa833fc12d144e6a358697f517a",
         "type": "github"
       },
       "original": {
