@@ -30,7 +30,7 @@
       "unsloth"
     ];
     homebrew.brews = [
-      "jundot/omlx/omlx"
+      #"jundot/omlx/omlx"
     ];
   };
 
