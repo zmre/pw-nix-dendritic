@@ -42,6 +42,7 @@
     "network-gui"
     "productivity-gui"
     "prose"
+    "rex"
     "scripts"
     "security"
     "security-gui"

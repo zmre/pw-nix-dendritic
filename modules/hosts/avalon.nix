@@ -38,6 +38,7 @@
     "nginx-rtmp"
     #"ollama" # Replaced by llama.cpp services
     "plex"
+    "rex" # Rex login server over Tailscale Serve (no ssh)
     #"vllm"
     "protonmail-bridge"
     "search"

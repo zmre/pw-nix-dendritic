@@ -175,6 +175,10 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     rust-overlay.url = "github:oxalica/rust-overlay";
     sbhosts = {
       url = "github:StevenBlack/hosts";
