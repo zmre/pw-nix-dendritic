@@ -266,6 +266,55 @@ _: {
         "$herdr" notification show "No agents to jump to" >/dev/null 2>&1
       '';
     };
+
+    # Seamless ctrl+shift+h/j/k/l across herdr panes and WezTerm panes, in the
+    # spirit of vim-tmux-navigator.
+    #
+    # WezTerm owns the chord first (dotfiles/wezterm/wezterm.lua): if the
+    # focused WezTerm pane is running herdr it forwards the key, otherwise it
+    # moves between WezTerm panes itself. Here, herdr moves to its neighbor in
+    # that direction; at herdr's edge there is no neighbor, so it hands the move
+    # back to WezTerm via `wezterm cli`.
+    #
+    # Usage: herdr-navigate left|right|up|down
+    navigate = pkgs.writeShellApplication {
+      name = "herdr-navigate";
+      runtimeInputs = [pkgs.jq];
+      bashOptions = ["nounset" "pipefail"];
+      text = ''
+        dir="''${1:?usage: herdr-navigate left|right|up|down}"
+
+        ${pickHerdr}
+
+        pane=(--current)
+        [ -n "''${HERDR_ACTIVE_PANE_ID:-}" ] && pane=(--pane "$HERDR_ACTIVE_PANE_ID")
+
+        # neighbor_pane_id is omitted entirely when there is none.
+        neighbor="$("$herdr" pane neighbor "''${pane[@]}" --direction "$dir" 2>/dev/null \
+          | jq -r '.result.neighbor.neighbor_pane_id // empty')"
+        if [ -n "$neighbor" ]; then
+          exec "$herdr" pane focus "''${pane[@]}" --direction "$dir"
+        fi
+
+        # At herdr's edge: move the WezTerm pane instead. The herdr server's env
+        # can hold a stale WEZTERM_PANE/WEZTERM_UNIX_SOCKET from whichever pane
+        # first launched it; without them wezterm cli targets the GUI's most
+        # recently focused pane, which is the one that just sent this key.
+        wez=""
+        for cand in "$(command -v wezterm 2>/dev/null)" /Applications/WezTerm.app/Contents/MacOS/wezterm; do
+          if [ -n "$cand" ] && [ -x "$cand" ]; then wez="$cand"; break; fi
+        done
+        [ -n "$wez" ] || exit 0
+        wezdir="$(printf '%s' "''${dir:0:1}" | tr '[:lower:]' '[:upper:]')''${dir:1}"
+        exec env -u WEZTERM_PANE -u WEZTERM_UNIX_SOCKET "$wez" cli activate-pane-direction "$wezdir"
+      '';
+    };
+    navBinding = key: dir: {
+      key = "ctrl+shift+${key}";
+      type = "shell";
+      command = "${lib.getExe navigate} ${dir}";
+      description = "Focus pane ${dir} (falls through to WezTerm at the edge)";
+    };
   in {
     home.file.${ompIntegrationPath}.source = herdrIntegration "omp" ompIntegrationPath;
 
@@ -361,6 +410,12 @@ _: {
                   command = "${lib.getExe agent-attention} prev";
                   description = "Previous agent needing attention (else previous)";
                 }
+                # tmux muscle memory, shared with WezTerm. Native prefix+h/j/k/l
+                # (focus_pane_*) still works alongside these.
+                (navBinding "h" "left")
+                (navBinding "j" "down")
+                (navBinding "k" "up")
+                (navBinding "l" "right")
               ]
               # Same jump, no prefix. herdr parses cmd/super fine; whether the
               # keystroke ever reaches herdr is up to WezTerm, which only forwards

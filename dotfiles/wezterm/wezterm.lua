@@ -65,6 +65,25 @@ config.inactive_pane_hsb = {
 }
 -- Use cmd-ctrl-a as leader to be tmux-like
 config.leader = { key = "a", mods = "SUPER|CTRL", timeout_milliseconds = 2000 }
+-- ctrl-shift+h/j/k/l: if the focused pane is running herdr, pass the key through
+-- so herdr moves between its own panes (herdr hands the move back via
+-- `wezterm cli activate-pane-direction` when it is already at its edge -- see
+-- modules/apps/herdr.nix). Otherwise move between wezterm panes.
+local function nav_key(key, dir)
+  return {
+    key = key,
+    mods = 'CTRL|SHIFT',
+    action = wezterm.action_callback(function(window, pane)
+      local proc = pane:get_foreground_process_name() or ''
+      if proc:match('[/\\]herdr$') or proc == 'herdr' then
+        window:perform_action(act.SendKey { key = key, mods = 'CTRL|SHIFT' }, pane)
+      else
+        window:perform_action(act.ActivatePaneDirection(dir), pane)
+      end
+    end),
+  }
+end
+
 config.keys = {
   -- jump to previous/next prompt with shift up/down arrows
   { key = "UpArrow",   mods = "SHIFT",  action = act.ScrollToPrompt(-1) },
@@ -106,26 +125,10 @@ config.keys = {
   -- cmd-ctrl-a, h/j/k/l
   -- cmd-ctrl-a, a to activate the mode for navigating panes with h/j/k/l -- should probably remove this one
   -- cmd-ctrl-a, r to activate the mode for resizing the current pane with h/j/k/l
-  {
-    key = 'h',
-    mods = 'CTRL|SHIFT',
-    action = act.ActivatePaneDirection 'Left',
-  },
-  {
-    key = 'l',
-    mods = 'CTRL|SHIFT',
-    action = act.ActivatePaneDirection 'Right',
-  },
-  {
-    key = 'k',
-    mods = 'CTRL|SHIFT',
-    action = act.ActivatePaneDirection 'Up',
-  },
-  {
-    key = 'j',
-    mods = 'CTRL|SHIFT',
-    action = act.ActivatePaneDirection 'Down',
-  },
+  nav_key('h', 'Left'),
+  nav_key('l', 'Right'),
+  nav_key('k', 'Up'),
+  nav_key('j', 'Down'),
   {
     key = 'h',
     mods = 'LEADER',
