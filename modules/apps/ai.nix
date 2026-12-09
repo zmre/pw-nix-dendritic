@@ -51,7 +51,7 @@
     irisPkg = inputs.iris.packages.${system}.default;
   in {
     imports = [
-      inputs.self.modules.homeManager.herdr
+      #inputs.self.modules.homeManager.herdr
       inputs.eva.homeManagerModules.eva
     ];
 
