@@ -9,7 +9,7 @@ in {
   # allows its own unfree license internally. Channel URL resolves to an
   # immutable per-release URL in flake.lock; bump with `nix flake update rex`.
   flake-file.inputs.rex = {
-    url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -31,15 +31,15 @@ in {
   # The app embeds its own tsnet node, so nothing to configure here.
   #
   # To update: grab the new versioned URL that
-  # https://blob.superlogical.com/download/rex-app/stable/latest.dmg redirects
+  # https://blob.superlogical.com/download/rex-app/preview/latest.dmg redirects
   # to, then `nix store prefetch-file <url>` for the hash.
   flake.darwinModules.rex = {pkgs, ...}: let
     rex-app = pkgs.stdenvNoCC.mkDerivation rec {
       pname = "rex-app";
-      version = "1.0.0-2275";
+      version = "1.0.1-2338";
       src = pkgs.fetchurl {
-        url = "https://dl.superlogical.com/public/rex-app/stable/Rex-${version}.dmg";
-        hash = "sha256-bDkZ7sG1zKglqY/LvMSTadlmOuCRzz7IHbShTUCkbb0=";
+        url = "https://dl.superlogical.com/public/rex-app/preview/Rex-${version}.dmg";
+        hash = "sha256-QGo1KWFIFp4iekPqobOnb0jELggEQrADFDP3z+Hgy3o=";
       };
       # HFS+ dmg; 7zz unpacks it without hdiutil (unavailable in the sandbox).
       # -snld: the dmg carries an Applications -> /Applications symlink.
