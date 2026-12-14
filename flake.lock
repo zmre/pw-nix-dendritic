@@ -1025,6 +1025,23 @@
         "type": "github"
       }
     },
+    "hledger-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797191495,
+        "narHash": "sha256-QazqE8dedUrnPEBFu1BZnYpOEfinHE0IFYZ9ZzBFgig=",
+        "owner": "simonmichael",
+        "repo": "hledger",
+        "rev": "5be086ed18e2c85069f0e544f4b42d931dcfc48f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "simonmichael",
+        "repo": "hledger",
+        "rev": "5be086ed18e2c85069f0e544f4b42d931dcfc48f",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1244,15 +1261,16 @@
         "crane": "crane_2",
         "flake-utils": "flake-utils_3",
         "git-hooks": "git-hooks",
+        "hledger-src": "hledger-src",
         "nixpkgs": "nixpkgs_8",
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1796873455,
-        "narHash": "sha256-2mbHBr10X81U27iQj3eNwYQ54bIl/WOixAx7CyFY4nY=",
+        "lastModified": 1797222397,
+        "narHash": "sha256-FgVLa2SR9+IYD56m9iDaubZ7CwbgE0xbBYzbdvF1Xpk=",
         "owner": "zmre",
         "repo": "ledgeline",
-        "rev": "d75faf0cb9a79a88ea62626f14e135fdb61223c1",
+        "rev": "3ff8dea6925ff11e1e41200567e28ab1cfdec8a9",
         "type": "github"
       },
       "original": {
