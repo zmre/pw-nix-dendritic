@@ -135,31 +135,31 @@ _: {
       [[backup.snapshots]]
       sources = ["/Users/pwalsh/Desktop"]
       label = "desktop"
-        
+      
       [[backup.snapshots]]
       sources = ["/Users/pwalsh/Downloads"]
       label = "downloads"
-        
+      
       [[backup.snapshots]]
       sources = ["/Users/pwalsh/Music"]
       label = "music"
-          
+        
       [[backup.snapshots]]
       sources = ["/Users/pwalsh/Pictures"]
       label = "pictures"
+        
+      [[backup.snapshots]]
+      sources = ["/Users/pwalsh/Movies"]
+      label = "movies"
           
-      # [[backup.snapshots]]
-      # sources = ["/Users/pwalsh/Movies"]
-      # label = "movies"
-      #
       # [[backup.snapshots]]
       # sources = ["/Users/pwalsh/Sync"]
       # label = "sync"
-      #
-      # [[backup.snapshots]]
-      # sources = ["/Users/pwalsh/Library/Mobile Documents/com~apple~CloudDocs/"]
-      # label = "icloud"
-      #
+          
+      [[backup.snapshots]]
+      sources = ["/Users/pwalsh/Library/Mobile Documents/com~apple~CloudDocs/"]
+      label = "icloud"
+          
       # [[backup.snapshots]]
       # sources = ["/Users/pwalsh/src"]
       # label = "src"

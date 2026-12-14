@@ -27,7 +27,7 @@
     };
   in {
     home.sessionVariables = {
-      "LEDGER_FILE" = "$HOME/Sync/Private/Finances/Ledger/main.journal"; # used by ldash
+      "LEDGER_FILE" = "$HOME/iCloud/main.journal"; # used by ldash
     };
     home.packages = with pkgs; [
       inputs.ledgeline.packages.${system}.hledger2 # core CLI (from ledgeline, newer than nixpkgs)
