@@ -45,6 +45,20 @@ local function open_float(ctx, p)
     },
   }
   if err ~= nil then error(err, 0) end
+
+  -- From a keypress, the app restores focus to the pane the key was pressed
+  -- in after the action returns, undoing focus = true above. Re-selecting the
+  -- window afterwards (queued client actions run after run returns) makes the
+  -- app focus the window's last-focused block, which is now the float.
+  if ctx.client_id ~= nil then
+    local d = rex.session.describe_block{ block_id = ctx.block_id }
+    local window_id = d and (d.window_id or (d.block and d.block.window_id))
+    if window_id ~= nil then
+      rex.client.queue("session.select", {
+        session_id = ctx.session_id, window_id = window_id,
+      })
+    end
+  end
 end
 
 -- tuicr: review uncommitted changes if the tree is dirty, else pick commits.
