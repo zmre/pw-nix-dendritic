@@ -19,8 +19,25 @@ in {
   # services.rex (personal user server) is Linux-only and stays off: the Mac
   # app runs its own server, and avalon uses the system login server below.
   flake.modules.homeManager.rex = {
+    config,
+    lib,
+    ...
+  }: {
     imports = [inputs.rex.homeManagerModules.default];
     programs.rex.enable = true;
+    # Keybindings + floating popup presets (lazygit, nvim, tuicr, yazi, btop).
+    programs.rex.config = ../../dotfiles/rex/init.lua;
+
+    # Push a changed init.lua into the running server on switch. onChange only
+    # fires when the file's contents differ from the previous generation.
+    # --autostart=false: never spawn a server from activation just to reload
+    # it. Failure is non-fatal -- no local server (avalon's per-account login
+    # servers, a Mac with Rex quit) just means it reads the file at next start.
+    xdg.configFile."rex/init.lua".onChange = lib.mkIf (config.programs.rex.package != null) ''
+      ${config.programs.rex.package}/bin/rex --autostart=false --timeout 5s config reload >/dev/null 2>&1 \
+        && echo "rex: reloaded init.lua" \
+        || echo "rex: no running server to reload; init.lua applies at next start"
+    '';
   };
 
   # The Mac GUI app isn't in the flake (the App Store listing is the iPad
