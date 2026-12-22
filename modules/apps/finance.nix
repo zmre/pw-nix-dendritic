@@ -33,12 +33,12 @@
       inputs.ledgeline.packages.${system}.hledger2 # core CLI (from ledgeline, newer than nixpkgs)
       hledger-ui # terminal UI
       hledger-web # web UI
-      hledger-iadd # interactive `add` replacement (TUI)
+      #hledger-iadd # interactive `add` replacement (TUI)
       hledger-fmt # opinionated journal formatter
-      hledger-utils # grab-bag of extra hledger utilities
+      #hledger-utils # grab-bag of extra hledger utilities
       puffin # terminal dashboard for hledger
       ldash # portfolio / budget TUI
-      pricehist # fetch portfolio price histories
+      #pricehist # fetch portfolio price histories
     ];
   };
 }

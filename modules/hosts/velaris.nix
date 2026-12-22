@@ -54,6 +54,7 @@
 
     # Host-specific
     "velaris-rustic-backup"
+    "velaris-github-dashboard"
   ];
 
   darwinMods = filterModules inputs.self.darwinModules wantedModules;
