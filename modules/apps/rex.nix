@@ -50,13 +50,18 @@ in {
   # To update: grab the new versioned URL that
   # https://blob.superlogical.com/download/rex-app/preview/latest.dmg redirects
   # to, then `nix store prefetch-file <url>` for the hash.
-  flake.darwinModules.rex = {pkgs, ...}: let
+  flake.darwinModules.rex = {
+    pkgs,
+    lib,
+    ...
+  }: let
     rex-app = pkgs.stdenvNoCC.mkDerivation rec {
       pname = "rex-app";
-      version = "1.0.1-2338";
+      version = "1.0.2-2512";
       src = pkgs.fetchurl {
         url = "https://dl.superlogical.com/public/rex-app/preview/Rex-${version}.dmg";
-        hash = "sha256-QGo1KWFIFp4iekPqobOnb0jELggEQrADFDP3z+Hgy3o=";
+        #hash = lib.fakeHash;
+        hash = "sha256-Y67ClBuszkh9XfJTiH6ZuEDyJC2UDlITWSDtx5mK8ig=";
       };
       # HFS+ dmg; 7zz unpacks it without hdiutil (unavailable in the sandbox).
       # -snld: the dmg carries an Applications -> /Applications symlink.

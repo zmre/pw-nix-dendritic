@@ -155,15 +155,15 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    pwaerospace = {
-      url = "github:zmre/aerospace-sketchybar-nix-lua-config";
+    pwneovide.url = "github:zmre/pwneovide";
+    pwnvim.url = "github:zmre/pwnvim";
+    pwrift = {
+      url = "github:zmre/aerospace-sketchybar-nix-lua-config/rift";
       inputs = {
         flake-utils.follows = "flake-utils";
         nixpkgs.follows = "nixpkgs";
       };
     };
-    pwneovide.url = "github:zmre/pwneovide";
-    pwnvim.url = "github:zmre/pwnvim";
     remarkable = {
       url = "github:zmre/remarkable";
       inputs = {

@@ -17,7 +17,7 @@
       # if using workspaces from aerospace, set below to true
       # Aerospace says mac is more stable with below true:
       # https://nikitabobko.github.io/AeroSpace/guide#a-note-on-displays-have-separate-spaces
-      spaces.spans-displays = true; # separate spaces on each display
+      spaces.spans-displays = false; # separate spaces on each display
 
       # dock settings
       dock = {

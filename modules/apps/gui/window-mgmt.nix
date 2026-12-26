@@ -1,7 +1,10 @@
 {inputs, ...}: {
-  flake-file.inputs.pwaerospace.url = "github:zmre/aerospace-sketchybar-nix-lua-config";
-  flake-file.inputs.pwaerospace.inputs.nixpkgs.follows = "nixpkgs";
-  flake-file.inputs.pwaerospace.inputs.flake-utils.follows = "flake-utils";
+  #flake-file.inputs.pwaerospace.url = "github:zmre/aerospace-sketchybar-nix-lua-config";
+  #flake-file.inputs.pwaerospace.inputs.nixpkgs.follows = "nixpkgs";
+  #flake-file.inputs.pwaerospace.inputs.flake-utils.follows = "flake-utils";
+  flake-file.inputs.pwrift.url = "github:zmre/aerospace-sketchybar-nix-lua-config/rift";
+  flake-file.inputs.pwrift.inputs.nixpkgs.follows = "nixpkgs";
+  flake-file.inputs.pwrift.inputs.flake-utils.follows = "flake-utils";
 
   flake.nixosModules.window-mgmt = {pkgs, ...}: {
     services.displayManager.defaultSession = "none+i3";
@@ -63,7 +66,9 @@
 
   flake.darwinModules.window-mgmt = {pkgs, ...}: let
     inherit (pkgs.stdenvNoCC.hostPlatform) system;
-    pwaerospace = inputs.pwaerospace.packages.${system}.default;
+    #pwaerospace = inputs.pwaerospace.packages.${system}.default;
+    # pwrift (Rift + SketchyBar) comes from the home-manager module below, which
+    # also installs its CLIs; no need to add it to systemPackages here.
   in {
     homebrew.casks = [
       "default-folder-x"
@@ -92,7 +97,7 @@
       "wooshy" # use cmd-shift-space to bring up search to select interface elements in current app
     ];
     environment.systemPackages = [
-      pwaerospace
+      #pwaerospace
     ];
     # launchd = {
     #   # enable by default is true only on darwin
@@ -218,6 +223,12 @@
       name = "Matcha-dark-azul";
     };
   in {
+    imports = [inputs.pwrift.homeManagerModules.pwrift];
+    # Rift + SketchyBar as a launchd agent (com.zmre.rift-sketchy). Activation keeps
+    # a signed copy at ~/Applications/Rift.app; grant that path in Accessibility and
+    # System & App Protection Override. Darwin only, so volantis stays off.
+    services.pwrift.enable = pkgs.stdenv.hostPlatform.isDarwin;
+
     home.file = {
       ".wallpaper.jpg".source = ../../../wallpaper/castle2.jpg;
       ".lockpaper.png".source = ../../../wallpaper/kali.png;
