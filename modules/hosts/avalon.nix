@@ -20,6 +20,7 @@
     "caddy"
     "calibre-web"
     "city-explorer"
+    "crosspoint-sync" # e-reader progress sync (Caddy 8094)
     "garage"
     "glance"
     "homebridge"
@@ -36,6 +37,7 @@
     "mbr"
     "nfs"
     "nginx-rtmp"
+    "opds-abs" # OPDS catalog for Audiobookshelf (Caddy 8093)
     #"ollama" # Replaced by llama.cpp services
     "plex"
     "rex" # Rex login server over Tailscale Serve (no ssh)

@@ -337,6 +337,29 @@
         "type": "github"
       }
     },
+    "crosspoint-sync": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798294402,
+        "narHash": "sha256-lcDBjNRgkCW/RAlWGqkHOqubJAq+mcIziaguU8lpDuA=",
+        "owner": "crosspoint-reader",
+        "repo": "crosspoint-sync",
+        "rev": "c92fae1c450f6e53ea9734e2f5357e4e0c2d1e6a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crosspoint-reader",
+        "repo": "crosspoint-sync",
+        "type": "github"
+      }
+    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -2063,6 +2086,22 @@
         "type": "github"
       }
     },
+    "opds-abs-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792166643,
+        "narHash": "sha256-gBL6jMzMSTuDms47GnYRbILkyS0Sjx6yhNuoYuvn4sI=",
+        "owner": "Jacob-Lasky",
+        "repo": "OPDS-ABS",
+        "rev": "30fa646614912635019f84266b8244893d68e07b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Jacob-Lasky",
+        "repo": "OPDS-ABS",
+        "type": "github"
+      }
+    },
     "paiTemplate": {
       "inputs": {
         "fabric": [
@@ -2302,6 +2341,7 @@
         "brew-src": "brew-src",
         "city-explorer": "city-explorer",
         "contacts2mdsync": "contacts2mdsync",
+        "crosspoint-sync": "crosspoint-sync",
         "darwin": "darwin",
         "determinate": "determinate",
         "disko": "disko",
@@ -2336,6 +2376,7 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-stable-darwin": "nixpkgs-stable-darwin",
         "nur": "nur",
+        "opds-abs-src": "opds-abs-src",
         "pwneovide": "pwneovide",
         "pwnvim": "pwnvim_2",
         "pwrift": "pwrift",

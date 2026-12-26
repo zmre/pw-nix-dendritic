@@ -47,6 +47,13 @@
       url = "github:zmre/contacts2mdsync";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    crosspoint-sync = {
+      url = "github:crosspoint-reader/crosspoint-sync";
+      inputs = {
+        flake-utils.follows = "flake-utils";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     darwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -154,6 +161,10 @@
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
       };
+    };
+    opds-abs-src = {
+      url = "github:Jacob-Lasky/OPDS-ABS";
+      flake = false;
     };
     pwneovide.url = "github:zmre/pwneovide";
     pwnvim.url = "github:zmre/pwnvim";
