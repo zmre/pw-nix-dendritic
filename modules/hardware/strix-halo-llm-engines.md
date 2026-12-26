@@ -1,5 +1,11 @@
 # Serving Qwen3.8-Flash-Next on Strix Halo: engine comparison
 
+> **Superseded 2026-12-26, kept for the measurements.** Avalon runs the
+> llama.cpp router (`llamacpp-gemma.nix`, Caddy on 8082) with MTP working via
+> a local patch (see `llamacpp-packages.nix`). The `gufo.nix` and
+> `llamacpp-mtp.nix` modules mentioned below were removed; find them in git
+> history.
+
 Written 2026-10-05 after a week of testing on avalon (Framework Desktop,
 Ryzen AI Max+ 395, Radeon 8060S / gfx1151, 128 GB unified memory, kernel
 6.18.44, ROCm 7.2.3 from nixpkgs, Mesa RADV). Raw runs and the harness live in

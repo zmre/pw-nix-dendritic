@@ -31,8 +31,6 @@
     #"llamacpp-gptoss" # Alternative: GPT-OSS-120B
     #"llamacpp-minimax"   # Alternative: MiniMax-M2.1
     #"llamacpp-qwen235b"  # Alternative: Qwen3-235B
-    #"llamacpp-mtp" # experiment: mainline llama.cpp @master w/ Qwen4Exp MTP spec-decode (Flash-Next)
-    #"gufo" # Gufo serving Qwen3.8-Flash-Next (8085, Caddy 8086); alt to llama-cpp, 2.7x prefill
     #"odysseus" # experiment: self-hosted AI workspace on top of llama-cpp
     "mbr"
     "nfs"
@@ -94,8 +92,7 @@ in {
         home.stateVersion = "25.05";
         home.sessionVariables = {
           # OpenAI-compatible LLM endpoint via Caddy with TLS.
-          # 8086 = gufo (Qwen3.8-Flash-Next, model name "qwen38-flash-next");
-          # 8082 = llama.cpp router when llamacpp-gemma is enabled instead.
+          # 8082 = llama.cpp router (llamacpp-gemma).
           LLAMA_CPP_HOST = "https://avalon.savannah-basilisk.ts.net:8082";
         };
       };

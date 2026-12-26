@@ -169,9 +169,11 @@
           # hybrid attention, 51B-param n-gram "engram" table). Unsloth Dynamic
           # v3.1 (2026-11-04) UD-Q4_K_XL: 92.3% top-1 vs BF16, 111 GB on disk
           # = ~82 GB weights (shards 1-3) + 28.8 GB IQ4_NL engram (shard 4).
-          # Downloaded by hand (see gufo.nix for the hf command) into
-          # /var/lib/models/qwen3.8-flash-next/UD-Q4_K_XL; the loader finds
-          # shards 2-4 from shard 1.
+          # Downloaded by hand (not managed by Nix); the loader finds shards
+          # 2-4 from shard 1:
+          #   hf download unsloth/Qwen3.8-Flash-Next-GGUF --include "UD-Q4_K_XL/*" \
+          #     --include "MTP/mtp-Qwen3.8-Flash-Next-Q8_0.gguf" \
+          #     --local-dir /var/lib/models/qwen3.8-flash-next
           #
           # MTP speculative decoding: the non-"shared" Q8_0 draft head (4.1 GB,
           # carries its own embeddings + LM head). The 2.8 GB "shared" head
@@ -214,8 +216,7 @@
           # Qwen4-35B-A3B (same qwen4exp arch family as Flash-Next: 256-expert
           # MoE, Gated DeltaNet + sparse attention, 20B-param n-gram engram
           # table, 1M native ctx). Needs llama.cpp build with
-          # ggml-org/llama.cpp#33626 (merged 2026-12-03), see the source pin in
-          # llamacpp-packages.nix. Unsloth Dynamic v3.1 UD-Q4_K_XL: 93.2% top-1
+          # ggml-org/llama.cpp#33626 (merged 2026-12-03). Unsloth Dynamic v3.1 UD-Q4_K_XL: 93.2% top-1
           # vs BF16, 36 GB on disk = 24.7 GB weights (shard 1) + 11.5 GB
           # IQ4_NL engram (shard 2).
           # Downloaded by hand (not managed by Nix); re-run to pick up updates,
@@ -250,8 +251,7 @@
             "presence-penalty" = 0.0;
           };
           # Inkling 2 Mini (Thinking Machines, 26B looped MoE, inkling2_loop
-          # arch). Needs llama.cpp build >= 12611, see the source pin in
-          # llamacpp-packages.nix. The repo-root Unsloth files are the mainline
+          # arch). Needs llama.cpp build >= 12611. The repo-root Unsloth files are the mainline
           # layout (same sha256 as Mainline_Support/). ~15.7 GB.
           "inkling2-mini-ud-iq4xs" = {
             hf-repo = "unsloth/Inkling-2-Mini-GGUF";
