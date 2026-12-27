@@ -163,6 +163,10 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     remarkable = {
       url = "github:zmre/remarkable";
       inputs = {
@@ -178,6 +182,13 @@
     sbhosts = {
       url = "github:StevenBlack/hosts";
       flake = false;
+    };
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        pyproject-nix.follows = "pyproject-nix";
+      };
     };
     yazi-flavors = {
       url = "github:yazi-rs/flavors";

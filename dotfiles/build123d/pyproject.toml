@@ -1,0 +1,13 @@
+[project]
+name = "build123d-env"
+version = "0"
+description = "Locked Python environment for build123d, consumed by modules/apps/gui/3dprint.nix"
+requires-python = "==3.13.*"
+dependencies = ["build123d"]
+
+[tool.uv]
+package = false
+environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]

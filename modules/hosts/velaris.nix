@@ -24,6 +24,7 @@
     "window-mgmt"
 
     # Cross-platform or home-manager only
+    "3dprint"
     "ai"
     "ai-gui"
     "browsers-gui"
