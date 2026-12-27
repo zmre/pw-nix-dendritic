@@ -160,7 +160,15 @@ in {
 
       nixpkgs.hostPlatform = "x86_64-linux";
       hardware.cpu.amd.updateMicrocode = true;
-      hardware.enableAllFirmware = true;
+      # Same set as enableAllFirmware minus facetimehd-* (Mac webcams), whose
+      # unar -> gnustep-base dependency is broken in nixpkgs as of 2026-12-26.
+      hardware.enableRedistributableFirmware = true;
+      hardware.firmware = with pkgs; [
+        broadcom-bt-firmware
+        b43Firmware_5_1_138
+        b43Firmware_6_30_163_46
+        xone-dongle-firmware
+      ];
 
       security.sudo = {
         enable = true;

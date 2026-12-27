@@ -6,28 +6,12 @@
     internalPort = 7082;
     remotePort = 8083;
   in {
-    # calibre-web is broken in nixpkgs-unstable as of 2026-07-13:
-    # 1. pip-chill (test-only dep via scholarly -> free-proxy) imports
-    #    pkg_resources, which setuptools no longer provides on python 3.14.
-    #    Safe to skip its import check: it's never imported at runtime.
-    # 2. chardet 6.x and certifi 2026.4.x exceed upstream version pins and
-    #    nixpkgs' pythonRelaxDeps list doesn't include them yet.
-    # TODO: remove once nixpkgs bumps/fixes calibre-web upstream.
     nixpkgs.overlays = [
-      (final: prev: {
-        pythonPackagesExtensions =
-          prev.pythonPackagesExtensions
-          ++ [
-            (pfinal: pprev: {
-              pip-chill = pprev.pip-chill.overridePythonAttrs (_: {
-                doCheck = false;
-                pythonImportsCheck = [];
-              });
-            })
-          ];
-        calibre-web = prev.calibre-web.overridePythonAttrs (old: {
-          pythonRelaxDeps = (old.pythonRelaxDeps or []) ++ ["chardet" "certifi"];
-        });
+      (final: _prev: {
+        # calibre-web's python deps keep breaking on unstable (as of
+        # 2026-12-26: flask-dance, flask-principal, comicapi), so take it from
+        # stable. TODO: try unstable again on a later update.
+        inherit (final.stable) calibre-web;
         # Pin the desktop calibre (used by programs.calibre AND by the
         # calibre-web service's book-conversion pre-start) to the stable
         # branch.  Unstable calibre 9.11 pulls piper-tts -> torch, and on

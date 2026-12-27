@@ -23,7 +23,7 @@
     };
   in {
     home.packages = with pkgs; [
-      devenv # alternative to direnv stuff
+      stable.devenv # alternative to direnv stuff; unstable's nixd/nix deps don't build as of 2026-12-26
       lazygit
       gnupg # needed by git for signing things
       # file viewers
