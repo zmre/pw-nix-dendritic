@@ -61,3 +61,18 @@ This config uses three distinct module types, each exposed via `flake.*`:
 3. **`flake.modules.homeManager.*`** - home-manager modules (cross-platform)
 
 Then each host needs to reference the modules it wants in two places: home-manager list of modules and the os list of modules, if applicable.
+
+## E-reader Services (avalon)
+
+Audiobookshelf ebooks and reading progress for the CrossPoint e-reader. Defined in `modules/services/opds-abs.nix` and `modules/services/crosspoint-sync.nix`.
+
+| Service                 | E-reader / LAN (by IP)            | Tailnet                                             | Login                   |
+| ----------------------- | --------------------------------- | --------------------------------------------------- | ----------------------- |
+| OPDS feed (get books)   | `https://192.168.37.10:8093/opds` | `https://avalon.savannah-basilisk.ts.net:8093/opds` | Audiobookshelf account  |
+| CrossPoint Sync server  | `https://192.168.37.10:8094`      | `https://avalon.savannah-basilisk.ts.net:8094`      | CrossPoint Sync account |
+| CrossPoint Sync web app | `https://192.168.37.10:8094/app/` | `https://avalon.savannah-basilisk.ts.net:8094/app/` | CrossPoint Sync account |
+
+* The reader can't join the tailnet, so it uses the IP addresses. Those have self-signed certs: the reader accepts them, browsers warn.
+* On the road, the travel router needs Tailscale with subnet routes accepted, and its own LAN must not be `192.168.37.x`.
+* To link Audiobookshelf in the sync web app, use `http://127.0.0.1:7999` as its server URL (both run on avalon).
+* New sync accounts need `registration = true` in `crosspoint-sync.nix` and a rebuild. Set it back to `false` afterwards.
