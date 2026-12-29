@@ -43,7 +43,8 @@
   flake.modules.homeManager.media = {pkgs, ...}: {
     home.packages = with pkgs; [
       sourceHighlight # for lf preview
-      ffmpeg-full.bin
+      # 2026-12-27: unstable vvenc fails to compile on darwin
+      (ffmpeg-full.override {inherit (stable) vvenc;}).bin
       ffmpegthumbnailer
       #fdk-aac-encoder # needed by m4btool
       #mp4v2 # needed by m4btool

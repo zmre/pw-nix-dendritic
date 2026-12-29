@@ -33,7 +33,7 @@
   }: {
     home.packages = with pkgs;
       [
-        colima
+        stable.colima # 2026-12-27: unstable gfxstream dep fails to compile on darwin
         #docker
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [

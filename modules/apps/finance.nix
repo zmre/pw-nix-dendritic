@@ -34,7 +34,7 @@
       hledger-ui # terminal UI
       hledger-web # web UI
       #hledger-iadd # interactive `add` replacement (TUI)
-      hledger-fmt # opinionated journal formatter
+      stable.hledger-fmt # opinionated journal formatter; 2026-12-27: unstable fails to compile on darwin
       #hledger-utils # grab-bag of extra hledger utilities
       puffin # terminal dashboard for hledger
       ldash # portfolio / budget TUI

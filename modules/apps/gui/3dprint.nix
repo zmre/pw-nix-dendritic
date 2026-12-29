@@ -48,7 +48,7 @@
       openscad-unstable
       openscad-lsp # language server for .scad files
       build123d-python # python CAD with fillets and STEP export
-      f3d # fast viewer for stl, 3mf, step, etc.
+      stable.f3d # fast viewer for stl, 3mf, step, etc.; 2026-12-27: unstable vtk deps fail to build on darwin
       meshlab # inspect and repair meshes
     ];
   };

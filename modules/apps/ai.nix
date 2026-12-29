@@ -60,6 +60,11 @@
     # from an agent defeats the purpose. It belongs in eva's own default for
     # `programs.eva.policy.deny`.
     programs.eva.enable = true;
+    # 2026-12-27: eva runs herdr at build time, and unstable's herdr needs a zig that
+    # fails to compile on darwin. Stable has the same herdr version, already cached.
+    programs.eva.package = inputs.eva.packages.${system}.eva.override {
+      pkgs = pkgs // {inherit (pkgs.stable) herdr;};
+    };
 
     home.packages = with pkgs; [
       #aichat-wrapped # ai cli tool that can use local rag, local models, etc.

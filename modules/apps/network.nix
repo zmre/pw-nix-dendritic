@@ -32,7 +32,7 @@
       hostname
       trippy # mtr alternative
       xh # rust version of httpie / better curl
-      mtr
+      stable.mtr # 2026-12-27: unstable fails to compile on darwin
       iftop
       ipcalc
     ];
